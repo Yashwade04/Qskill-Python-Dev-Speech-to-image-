@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVox AI - Multilingual Speech-to-Image Generator</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg border-bottom border-color py-3 mb-4">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="bi bi-mic-fill me-2"></i> AuraVox AI
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <!-- Theme Switch Toggle -->
+                <div class="theme-switch-wrapper me-3">
+                    <span class="theme-icon"><i class="bi bi-moon-stars-fill"></i></span>
+                    <label class="theme-switch" for="themeToggle">
+                        <input type="checkbox" id="themeToggle" />
+                        <div class="slider"></div>
+                    </label>
+                    <span class="theme-icon"><i class="bi bi-sun-fill"></i></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="row g-4">
+            
+            <!-- Left Panel (Controls & Audio Input) -->
+            <div class="col-lg-8">
+                
+                <!-- Project Overview Card -->
+                <div class="glass-panel p-4 mb-4">
+                    <h1 class="h2 mb-2" style="font-weight: 800; background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                        Speech-to-Image Studio
+                    </h1>
+                    <p class="text-secondary mb-0">
+                        Speak in any language (English, Hindi, Tamil, Bengali, Marathi, etc.). Our AI will automatically transcribe your voice, translate it, enhance it, and render stunning image variations.
+                    </p>
+                </div>
+
+                <!-- Step 1: Select Art Style -->
+                <div class="glass-panel p-4 mb-4">
+                    <h3 class="h5 mb-3"><i class="bi bi-palette-fill text-info me-2"></i> 1. Choose Art Style</h3>
+                    <div class="style-grid">
+                        
+                        <div class="style-card selected" data-style="default">
+                            <div class="selected-badge"><i class="bi bi-check-lg"></i></div>
+                            <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=300&q=80" alt="Default">
+                            <div class="style-card-title">Default/Enhance</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="realistic">
+                            <div class="selected-badge"><i class="bi bi-check-lg"></i></div>
+                            <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=300&q=80" alt="Realistic">
+                            <div class="style-card-title">Realistic Photo</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="anime">
+                            <div class="selected-badge"><i class="bi bi-check-lg"></i></div>
+                            <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=300&q=80" alt="Anime">
+                            <div class="style-card-title">Anime / Manga</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="cartoon">
+                            <div class="selected-badge"><i class="bi bi-check-lg"></i></div>
+                            <img src="https://images.unsplash.com/photo-1580477667995-2b94f01c9516?w=300&q=80" alt="Cartoon">
+                            <div class="style-card-title">Cartoon 3D</div>
+                        </div>
+                        
+                        <div class="style-card" data-style="digital_art">
+                            <div class="selected-badge"><i class="bi bi-check-lg"></i></div>
+                            <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=300&q=80" alt="Digital Art">
+                            <div class="style-card-title">Digital Concept</div>
+                        </div>
+
+                        <div class="style-card" data-style="cyberpunk">
+                            <div class="selected-badge"><i class="bi bi-check-lg"></i></div>
+                            <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=300&q=80" alt="Cyberpunk">
+                            <div class="style-card-title">Cyberpunk</div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- Step 2: Variations -->
+                <div class="glass-panel p-4 mb-4">
+                    <h3 class="h5 mb-3"><i class="bi bi-grid-3x3-gap-fill text-info me-2"></i> 2. Number of Variations</h3>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="var-btn active" data-val="1">1 Image</button>
+                        <button type="button" class="var-btn" data-val="2">2 Variations</button>
+                        <button type="button" class="var-btn" data-val="3">3 Variations</button>
+                        <button type="button" class="var-btn" data-val="4">4 Variations</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Audio Input Tabs -->
+                <div class="glass-panel p-4 mb-4">
+                    <h3 class="h5 mb-3"><i class="bi bi-audio-join text-info me-2"></i> 3. Audio Input</h3>
+                    
+                    <ul class="nav nav-tabs audio-tabs mb-3 border-bottom border-color" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="record-tab" data-bs-toggle="tab" data-bs-target="#record-panel" type="button" role="tab" aria-controls="record-panel" aria-selected="true">
+                                <i class="bi bi-mic-fill me-1"></i> Record Audio
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="upload-tab" data-bs-toggle="tab" data-bs-target="#upload-panel" type="button" role="tab" aria-controls="upload-panel" aria-selected="false">
+                                <i class="bi bi-cloud-arrow-up-fill me-1"></i> Upload File
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content">
+                        <!-- Tab: Record Microphone -->
+                        <div class="tab-pane fade show active" id="record-panel" role="tabpanel" aria-labelledby="record-tab">
+                            <div class="recorder-container">
+                                <div class="record-btn-container">
+                                    <button type="button" id="recordBtn" class="record-btn">
+                                        <i class="bi bi-mic-fill"></i>
+                                    </button>
+                                </div>
+                                <p id="recordStatus" class="text-secondary small mb-2">Click the red microphone to start recording</p>
+                                <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+                                <audio id="audioPreview" controls class="w-100 mt-2" style="display: none; border-radius: 8px;"></audio>
+                            </div>
+                        </div>
+                        
+                        <!-- Tab: File Upload -->
+                        <div class="tab-pane fade" id="upload-panel" role="tabpanel" aria-labelledby="upload-tab">
+                            <div id="dropzone" class="upload-dropzone">
+                                <i class="bi bi-cloud-arrow-up-fill upload-icon"></i>
+                                <h5>Drag & drop your audio file here</h5>
+                                <p class="text-secondary small">or click to browse from files</p>
+                                <p class="text-muted xxs">Supported Formats: WAV, MP3, M4A, WEBM, OGG (Max 16MB)</p>
+                                <input type="file" id="fileInput" accept=".wav,.mp3,.m4a,.webm,.ogg" style="display: none;">
+                                <div id="fileInfo"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-grid mb-4">
+                    <button type="button" id="generateBtn" class="btn btn-generate" disabled>
+                        <i class="bi bi-stars me-2"></i> GENERATE IMAGES
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Right Panel (Recent History) -->
+            <div class="col-lg-4">
+                <div class="glass-panel p-4 h-100">
+                    <h3 class="h5 mb-3"><i class="bi bi-clock-history text-info me-2"></i> Recent Generations</h3>
+                    
+                    <div class="history-list" id="historyList">
+                        {% if history %}
+                            {% for item in history %}
+                                <a href="/result/{{ item.id }}" class="text-decoration-none">
+                                    <div class="glass-panel history-card d-flex align-items-center">
+                                        {% if item.images %}
+                                            <img src="{{ url_for('static', filename=item.images[0]) }}" alt="Thumb" class="history-thumb me-3">
+                                        {% else %}
+                                            <div class="history-thumb bg-secondary me-3 d-flex align-items-center justify-content-center">
+                                                <i class="bi bi-image"></i>
+                                            </div>
+                                        {% endif %}
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <span class="badge badge-lang text-uppercase">{{ item.detected_lang }}</span>
+                                                <span class="badge bg-secondary text-capitalize small">{{ item.style }}</span>
+                                            </div>
+                                            <p class="text-secondary history-text mb-0">{{ item.original_text }}</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-5 text-secondary">
+                                <i class="bi bi-folder-symlink-fill h2 mb-3 d-block text-muted"></i>
+                                <p>No previous generations found.</p>
+                                <p class="small text-muted">Speak or upload audio to start.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Processing Overlay Indicator -->
+    <div id="progressOverlay" class="progress-overlay">
+        <div class="spinner-border text-info" style="width: 3.5rem; height: 3.5rem;" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <h3 class="h4 mt-4" style="font-weight: 700;">Processing Request</h3>
+        <p class="text-secondary">Please keep this window open while we work the magic.</p>
+        
+        <!-- Detailed visual pipeline steps -->
+        <div class="progress-steps text-start">
+            
+            <div class="step-item" id="stepUpload">
+                <div class="step-icon">1</div>
+                <span>Uploading voice audio data...</span>
+            </div>
+            
+            <div class="step-item" id="stepTranscribe">
+                <div class="step-icon">2</div>
+                <span>Transcribing speech (Whisper AI)...</span>
+            </div>
+            
+            <div class="step-item" id="stepTranslate">
+                <div class="step-icon">3</div>
+                <span>Detecting & translating language...</span>
+            </div>
+            
+            <div class="step-item" id="stepEnhance">
+                <div class="step-icon">4</div>
+                <span>Analyzing emotion & enhancing prompt...</span>
+            </div>
+            
+            <div class="step-item" id="stepMonster">
+                <div class="step-icon">5</div>
+                <span>Rendering images via MonsterAPI...</span>
+            </div>
+            
+            <div class="step-item" id="stepSave">
+                <div class="step-icon">6</div>
+                <span>Downloading assets locally...</span>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Application JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

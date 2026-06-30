@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVox AI - Generation Result</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg border-bottom border-color py-3 mb-4">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="bi bi-mic-fill me-2"></i> AuraVox AI
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <!-- Theme Switch Toggle -->
+                <div class="theme-switch-wrapper me-3">
+                    <span class="theme-icon"><i class="bi bi-moon-stars-fill"></i></span>
+                    <label class="theme-switch" for="themeToggle">
+                        <input type="checkbox" id="themeToggle" />
+                        <div class="slider"></div>
+                    </label>
+                    <span class="theme-icon"><i class="bi bi-sun-fill"></i></span>
+                </div>
+                <a href="/" class="btn btn-outline-secondary btn-sm"><i class="bi bi-house-door-fill me-1"></i> Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container py-2">
+        <div class="row g-4">
+            
+            <!-- Left Column: Details & Prompts -->
+            <div class="col-lg-5">
+                <div class="glass-panel p-4 mb-4">
+                    <h2 class="h4 mb-4"><i class="bi bi-info-circle text-info me-2"></i> Generation Details</h2>
+                    
+                    <!-- Detected Language & Emotion -->
+                    <div class="d-flex gap-2 flex-wrap mb-4">
+                        <span class="badge badge-lang text-uppercase py-2 px-3 fs-6">
+                            <i class="bi bi-translate me-1"></i> {{ result.detected_lang }}
+                            <span class="small opacity-70">({{ (result.lang_prob * 100) | round(1) }}%)</span>
+                        </span>
+                        
+                        <!-- Emotion Badge Mapping -->
+                        {% if result.emotion == 'happy' %}
+                            <span class="badge badge-emotion emotion-happy"><i class="bi bi-emoji-smile-fill me-1"></i> 😊 Happy</span>
+                        {% elif result.emotion == 'sad' %}
+                            <span class="badge badge-emotion emotion-sad"><i class="bi bi-emoji-frown-fill me-1"></i> 😢 Sad</span>
+                        {% elif result.emotion == 'angry' %}
+                            <span class="badge badge-emotion emotion-angry"><i class="bi bi-emoji-angry-fill me-1"></i> 😠 Angry</span>
+                        {% elif result.emotion == 'calm' %}
+                            <span class="badge badge-emotion emotion-calm"><i class="bi bi-emoji-expressionless-fill me-1"></i> 😌 Calm</span>
+                        {% elif result.emotion == 'excited' %}
+                            <span class="badge badge-emotion emotion-excited"><i class="bi bi-emoji-laughing-fill me-1"></i> 🔥 Excited</span>
+                        {% else %}
+                            <span class="badge badge-emotion emotion-neutral"><i class="bi bi-emoji-neutral-fill me-1"></i> 😐 Neutral</span>
+                        {% endif %}
+
+                        <span class="badge bg-secondary py-2 px-3 fs-6 text-capitalize">
+                            <i class="bi bi-palette-fill me-1"></i> {{ result.style }}
+                        </span>
+                    </div>
+
+                    <!-- Transcriptions -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small uppercase">Original Speech Transcription</label>
+                        <div class="p-3 bg-dark bg-opacity-25 border border-color rounded text-primary">
+                            "{{ result.original_text }}"
+                        </div>
+                    </div>
+
+                    {% if result.detected_lang != 'en' %}
+                    <div class="mb-3">
+                        <label class="form-label text-muted small uppercase">English Translation</label>
+                        <div class="p-3 bg-dark bg-opacity-25 border border-color rounded text-primary font-monospace">
+                            "{{ result.translated_text }}"
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Expanded Positive and Negative Prompts -->
+                <div class="glass-panel p-4 mb-4">
+                    <h2 class="h4 mb-3"><i class="bi bi-pencil-square text-info me-2"></i> Enhanced Prompt</h2>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Optimised Image Prompt sent to MonsterAPI</label>
+                        <textarea class="form-control bg-dark bg-opacity-25 border-color text-secondary font-monospace" rows="4" readonly>{{ result.prompt }}</textarea>
+                    </div>
+
+                    {% if result.negative_prompt %}
+                    <div class="mb-2">
+                        <label class="form-label text-muted small">Negative Prompt (Exclusions)</label>
+                        <textarea class="form-control bg-dark bg-opacity-25 border-color text-muted font-monospace" rows="2" readonly>{{ result.negative_prompt }}</textarea>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Back button CTA -->
+                <div class="d-grid mb-4">
+                    <a href="/" class="btn btn-generate"><i class="bi bi-arrow-left me-2"></i> CREATE ANOTHER IMAGE</a>
+                </div>
+            </div>
+
+            <!-- Right Column: Images Showcases -->
+            <div class="col-lg-7">
+                <div class="glass-panel p-4 h-100">
+                    <h2 class="h4 mb-4"><i class="bi bi-image text-info me-2"></i> Generated Output</h2>
+                    
+                    {% if result.images %}
+                        <div class="row g-3">
+                            {% for img in result.images %}
+                                <div class="col-sm-6">
+                                    <div class="result-image-container glass-panel p-2">
+                                        <img src="{{ url_for('static', filename=img) }}" alt="Variation {{ loop.index }}" class="result-image rounded">
+                                        
+                                        <div class="d-flex justify-content-between align-items-center mt-2 px-1">
+                                            <span class="text-secondary small">Variation {{ loop.index }}</span>
+                                            
+                                            <!-- Download Link -->
+                                            <a href="{{ url_for('static', filename=img) }}" download="auravox_{{ result.id }}_{{ loop.index }}.png" class="btn btn-sm btn-outline-info">
+                                                <i class="bi bi-download"></i> Download
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Bulk Download Button -->
+                        {% if result.images|length > 1 %}
+                        <div class="text-end mt-3">
+                            <button type="button" class="btn btn-outline-info" onclick="downloadAll()">
+                                <i class="bi bi-cloud-download-fill me-1"></i> Download All Variations
+                            </button>
+                        </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="text-center py-5 text-secondary">
+                            <i class="bi bi-exclamation-triangle-fill h1 mb-3 text-warning"></i>
+                            <p>No output images found for this result.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts to support theme selection on Result template & Bulk Download -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const themeToggle = document.getElementById("themeToggle");
+            const currentTheme = localStorage.getItem("theme") || "dark";
+
+            document.documentElement.setAttribute("data-theme", currentTheme);
+            if (themeToggle) {
+                themeToggle.checked = currentTheme === "light";
+                themeToggle.addEventListener("change", function () {
+                    const theme = this.checked ? "light" : "dark";
+                    document.documentElement.setAttribute("data-theme", theme);
+                    localStorage.setItem("theme", theme);
+                });
+            }
+        });
+
+        // Trigger simultaneous downloading of multiple image assets
+        function downloadAll() {
+            const links = document.querySelectorAll('a[download]');
+            links.forEach((link, idx) => {
+                setTimeout(() => {
+                    link.click();
+                }, idx * 300); // Small timeout to ensure browser fires all downloads
+            });
+        }
+    </script>
+</body>
+</html>
